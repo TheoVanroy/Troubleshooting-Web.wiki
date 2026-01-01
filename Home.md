@@ -180,11 +180,3 @@ La correction apporte :
 * un accès standard via le port 80 ;
 * une meilleure transparence pour les utilisateurs ;
 * une configuration conforme aux bonnes pratiques du service HTTP.
-
----
-
-Si tu veux, je peux aussi :
-
-* simplifier encore le texte,
-* le rendre plus **académique**,
-* ou l’adapter pour un **rapport d’examen ou de labo**.
