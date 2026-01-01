@@ -111,14 +111,11 @@ Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
-### 4. Outils utilisés lors du diagnostic
+### 3.7 Outils utilisés lors du diagnostic
 
-| Outil       | Utilisation                         | Objectif                             |
-| ----------- | ----------------------------------- | ------------------------------------ |
-| ping        | Test de connectivité et DNS         | Validation de la résolution de noms  |
-| ip a        | Vérification de la configuration IP | Adresse correcte via DHCP            |
-| netstat     | Inspection des ports ouverts        | Identifier les services actifs       |
-| links       | Test d’accès HTTP                   | Vérifier le site affiché             |
+- ping : Tester la connectivité et DNS
+- ip a : Vérification de la configuration IP
+- netstat : Vérification des ports 
 
 ---
 
