@@ -111,7 +111,7 @@ Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
-### 3.7 Outils utilisés lors du diagnostic
+#### 3.7 Outils utilisés lors du diagnostic
 
 - ping : Tester la connectivité et DNS
 - ip a : Vérification de la configuration IP
@@ -119,7 +119,7 @@ Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
-### 5. Diagnostic
+### 4. Diagnostic
 
 **Constat principal :**
 
@@ -132,7 +132,7 @@ Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
-### 6. Solution mise en œuvre et vérification
+### 5. Solution mise en œuvre et vérification
 
 Le fichier de configuration Apache suivant a été modifié :
 
@@ -159,7 +159,7 @@ Le problème est résolu.
 
 ---
 
-### 7. Conclusion
+### 6. Conclusion
 
 Le dysfonctionnement provenait d’une **mauvaise configuration des VirtualHosts Apache**, basée sur une virtualisation par port.
 
