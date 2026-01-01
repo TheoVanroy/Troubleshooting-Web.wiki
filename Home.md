@@ -139,6 +139,8 @@ Le fichier de configuration Apache suivant a été modifié :
 ```text
 /etc/apache2/sites-available/blog-woodytoys-lab.conf
 ```
+<img width="616" height="220" alt="image" src="https://github.com/user-attachments/assets/18ee0df0-d610-436e-bdc2-65db23dd3c34" />
+
 
 **Correction appliquée :**
 
