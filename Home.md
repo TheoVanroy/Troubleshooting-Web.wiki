@@ -130,7 +130,7 @@ Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
-### 6. Solution mise en œuvre
+### 6. Solution mise en œuvre et vérification
 
 Le fichier de configuration Apache suivant a été modifié :
 
@@ -146,16 +146,14 @@ Cette modification permet à Apache de distinguer correctement les sites en fonc
 
 ---
 
-### 7. Vérification après correction
-
 Test final :
 
 ```bash
 links http://blog.woodytoys.lab
 ```
 
-➡️ Le blog s’affiche correctement sans préciser de port.
-✅ Le problème est résolu.
+Le blog s’affiche correctement sans préciser de port.
+Le problème est résolu.
 
 ---
 
