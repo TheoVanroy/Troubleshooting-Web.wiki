@@ -8,15 +8,7 @@
 
 ## Rapport d’incident – Serveur Web Woodytoys
 
-### 1. Présentation de l’infrastructure
-
-Le réseau de l’entreprise **Woodytoys** est composé des éléments suivants :
-
-* un serveur **DHCP** basé sur *dhcpd* ;
-* un serveur **DNS résolveur** ;
-* un **serveur de noms interne (NS)** ;
-* un **serveur web** hébergeant les services HTTP ;
-* deux postes clients configurés en DHCP : **Direction** et **Atelier**.
+### 1. Présentation du problème
 
 Le serveur web héberge deux sites distincts :
 
