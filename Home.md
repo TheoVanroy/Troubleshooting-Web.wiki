@@ -1,50 +1,190 @@
 
-# <TroubleShooting 1>
+# Toubshooting-Web 
 
-- Auteur(s) :  Théo Vanroy
-- Date : 26-11-2025
+- Auteur(s) :  Théo Vanroy 
+- Date : 05-01-2026
 - Usage des IAGs : 
 
 Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème, ...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).  
 
 
-## 1. Bug Report
+## Rapport d’incident – Serveur Web Woodytoys
 
-Le problème rencontré par le client dans la première situation est l’impossibilité de ping google (ping [www.google.com](http://www.google.com/) =>Temporary failure in name resolution)
+### 1. Présentation de l’infrastructure
 
-<img width="1078" height="69" alt="image" src="https://github.com/user-attachments/assets/b9fcba06-9a9b-49d8-bff0-86404175d4ae" />
+Le réseau de l’entreprise **Woodytoys** est composé des éléments suivants :
 
- 
-## 2. Collecte des symptômes
+* un serveur **DHCP** basé sur *dhcpd* ;
+* un serveur **DNS résolveur** ;
+* un **serveur de noms interne (NS)** ;
+* un **serveur web** hébergeant les services HTTP ;
+* deux postes clients configurés en DHCP : **Direction** et **Atelier**.
 
-Lorsqu’on effectuait un ping vers [www.google.com](http://www.google.com/)
-, aucune communication ne sortait réellement du réseau local. On pouvait clairement s’en rendre compte grâce à une capture réalisée avec Wireshark, qui montrait qu’aucun paquet n’était émis vers l’extérieur et qu’aucune réponse ne revenait non plus. Cela indiquait que la machine n’arrivait pas à atteindre Internet à cause d’un problème de configuration en amont.
+Le serveur web héberge deux sites distincts :
 
-<img width="1031" height="342" alt="image" src="https://github.com/user-attachments/assets/24ce4103-4cf0-4330-ac01-0a291df73f80" />
+* **[[www.woodytoys.lab](http://www.woodytoys.lab/)](http://www.woodytoys.lab)** : site principal de l’entreprise ;
+* **blog.woodytoys.lab** : blog associé.
 
+---
 
-De plus, lorsque l’on exécutait la commande dig google.com, une erreur apparaissait systématiquement. Le message indiquait que la récursion n’était pas disponible — “;; WARNING: recursion requested but not available” — ce qui confirmait que le résolveur n’était pas en mesure d’interroger d’autres serveurs DNS pour obtenir la réponse.
+### 2. Description de l’anomalie
 
-Outils principaux: 
+Suite à une opération de maintenance récente réalisée par un stagiaire, un dysfonctionnement a été signalé.
 
-- Wireshark,
-- named -g,
-- ping,
+**Symptôme principal :**
+Lorsque l’on accède à l’adresse **blog.woodytoys.lab**, c’est le site principal qui s’affiche au lieu du blog.
 
-## 3. Identification et description du problème 
+L’objectif est donc d’identifier la cause de ce comportement et d’y remédier.
 
-L’erreur provenait du fichier de configuration **/etc/bind/named.conf** utilisé par le résolveur DNS. En l’examinant attentivement, on s’est rendu compte qu’une adresse IP renseignée à l’intérieur du fichier était incorrecte. Le réseau avait été défini avec l’adresse **192.168.1.0**, ce qui ne correspondait pas à la réalité de l’infrastructure. En effet, l’adresse correcte du réseau local est **192.168.0.0**, et cette incohérence entraînait un dysfonctionnement du service DNS. Une fois l’adresse corrigée, la configuration du résolveur a pu fonctionner normalement.
+---
 
+### 3. Analyse et vérifications effectuées
 
-## 4. Proposition de solution 
+#### 3.1 Fonctionnement du DHCP
 
-Pour corriger ce problème, il faut d’intervenir directement dans le fichier de configuration /etc/bind/named.conf, utilisé par le résolveur DNS. Plus précisément, il faut modifier la première adresse indiquée dans l’option allow-recursion, car celle-ci contenait une IP incorrecte. Il suffit de remplacer l’adresse 192.168.1.0, qui avait été renseignée par erreur, par l’adresse correcte 192.168.0.0, correspondant réellement au réseau utilisé.
+Sur le poste **Direction**, la commande suivante est exécutée :
 
-<img width="1042" height="737" alt="image" src="https://github.com/user-attachments/assets/f84a44ac-31c2-41b3-a4a6-9f0b652b0e2c" />
+```bash
+ip a
+```
 
-<img width="786" height="366" alt="image" src="https://github.com/user-attachments/assets/b7e0b3cc-46ba-4df1-a32b-a05c37c3b74a" />
+➡️ Le poste reçoit correctement une adresse IP dans le bon réseau.
+👉 Le service DHCP est opérationnel.
 
+---
 
-Une fois la modification effectuée, il est indispensable d’enregistrer les changements dans le fichier, par exemple en utilisant le raccourci Ctrl + O si l’on édite avec nano. Après la sauvegarde, il faut terminer le processus associé à named.conf afin de redémarrer immédiatement le service named, ce qui permet au résolveur DNS de prendre en compte la nouvelle configuration et de fonctionner correctement.
+#### 3.2 Résolution DNS
 
-<img width="957" height="617" alt="image" src="https://github.com/user-attachments/assets/44f606ee-8d4e-4c7e-96cc-7ff2e2ac13a8" />
+Test de résolution du nom du site principal :
+
+```bash
+ping www.woodytoys.lab
+```
+
+➡️ La résolution DNS aboutit correctement.
+👉 Le service DNS fonctionne comme attendu.
+
+---
+
+#### 3.3 Accès au site principal
+
+Test HTTP du site principal :
+
+```bash
+links http://www.woodytoys.lab
+```
+
+➡️ Le site principal s’affiche normalement.
+👉 Le serveur web est bien fonctionnel.
+
+---
+
+#### 3.4 Accès au blog
+
+Test HTTP du blog :
+
+```bash
+links http://blog.woodytoys.lab
+```
+
+➡️ Le site principal s’affiche à la place du blog.
+❌ Le comportement observé est incorrect.
+
+---
+
+#### 3.5 Analyse des ports en écoute
+
+Sur le serveur web, la commande suivante est lancée :
+
+```bash
+netstat -nltpu
+```
+
+➡️ Les ports **80** et **8000** sont ouverts.
+⚠️ Le port 8000 n’est pas destiné à un accès utilisateur classique.
+
+---
+
+#### 3.6 Test du blog sur le port 8000
+
+```bash
+links http://blog.woodytoys.lab:8000
+```
+
+➡️ Le blog s’affiche correctement uniquement via le port 8000.
+❌ Cette solution n’est pas acceptable pour un usage normal.
+
+---
+
+### 4. Outils utilisés lors du diagnostic
+
+| Outil       | Utilisation                         | Objectif                             |
+| ----------- | ----------------------------------- | ------------------------------------ |
+| Wireshark   | Analyse du trafic réseau            | Vérifier les échanges client/serveur |
+| ping        | Test de connectivité et DNS         | Validation de la résolution de noms  |
+| ip a        | Vérification de la configuration IP | Adresse correcte via DHCP            |
+| netstat     | Inspection des ports ouverts        | Identifier les services actifs       |
+| links       | Test d’accès HTTP                   | Vérifier le site affiché             |
+| Logs Apache | Analyse des erreurs serveur         | Contrôle des VirtualHosts            |
+
+---
+
+### 5. Diagnostic
+
+**Constat principal :**
+
+* Le blog est accessible uniquement lorsqu’on précise le port **8000**.
+
+**Analyse :**
+
+* Le serveur Apache utilise une **virtualisation par port** au lieu d’une **virtualisation par nom**.
+* Or, le protocole HTTP standard repose sur le **port 80** avec des VirtualHosts différenciés par le nom de domaine.
+
+---
+
+### 6. Solution mise en œuvre
+
+Le fichier de configuration Apache suivant a été modifié :
+
+```text
+/etc/apache2/sites-available/blog-woodytoys-lab.conf
+```
+
+**Correction appliquée :**
+
+* Remplacement du port **8000** par le port **80** dans la directive `<VirtualHost>`.
+
+Cette modification permet à Apache de distinguer correctement les sites en fonction du nom de domaine.
+
+---
+
+### 7. Vérification après correction
+
+Test final :
+
+```bash
+links http://blog.woodytoys.lab
+```
+
+➡️ Le blog s’affiche correctement sans préciser de port.
+✅ Le problème est résolu.
+
+---
+
+### 8. Conclusion
+
+Le dysfonctionnement provenait d’une **mauvaise configuration des VirtualHosts Apache**, basée sur une virtualisation par port.
+
+La correction apporte :
+
+* un accès standard via le port 80 ;
+* une meilleure transparence pour les utilisateurs ;
+* une configuration conforme aux bonnes pratiques du service HTTP.
+
+---
+
+Si tu veux, je peux aussi :
+
+* simplifier encore le texte,
+* le rendre plus **académique**,
+* ou l’adapter pour un **rapport d’examen ou de labo**.
