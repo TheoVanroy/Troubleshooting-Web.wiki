@@ -162,11 +162,8 @@ Le problème est résolu.
 ---
 
 ### 6. Conclusion
+L’anomalie observée était liée à un paramétrage incorrect du serveur Apache, où les sites étaient différenciés par des ports distincts au lieu d’être identifiés par leur nom de domaine.
 
-Le dysfonctionnement provenait d’une **mauvaise configuration des VirtualHosts Apache**, basée sur une virtualisation par port.
-
-La correction apporte :
-
-* un accès standard via le port 80 ;
-* une meilleure transparence pour les utilisateurs ;
-* une configuration conforme aux bonnes pratiques du service HTTP.
+La modification de la configuration permet désormais : 
+- un fonctionnement normal du service web sur le port HTTP standard (80) ;
+- le respect des bonnes pratiques de configuration Apache, garantissant une utilisation plus cohérente et transparente pour les utilisateurs.
