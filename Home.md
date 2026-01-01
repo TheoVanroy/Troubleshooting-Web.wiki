@@ -92,6 +92,7 @@ Sur le serveur web, la commande suivante est lancée :
 ```bash
 netstat -nltpu
 ```
+<img width="754" height="171" alt="image" src="https://github.com/user-attachments/assets/6e13c78b-ffc0-474d-82a3-bb3cdf8aac20" />
 
 Les ports **80** et **8000** sont ouverts.
 Le port 8000 n’est pas destiné à un accès utilisateur classique.
@@ -103,6 +104,7 @@ Le port 8000 n’est pas destiné à un accès utilisateur classique.
 ```bash
 links http://blog.woodytoys.lab:8000
 ```
+<img width="806" height="457" alt="image" src="https://github.com/user-attachments/assets/f224ae33-347b-419a-8f96-d740ed69533e" />
 
 Le blog s’affiche correctement uniquement via le port 8000.
 Cette solution n’est pas acceptable pour un usage normal.
