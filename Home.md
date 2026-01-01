@@ -65,6 +65,8 @@ Test HTTP du site principal :
 ```bash
 links http://www.woodytoys.lab
 ```
+<img width="797" height="539" alt="image" src="https://github.com/user-attachments/assets/d755714c-be0d-4445-870a-1cf84dbecda0" />
+
 
 Le site principal s’affiche normalement.
 Le serveur web est bien fonctionnel.
