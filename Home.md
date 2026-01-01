@@ -37,6 +37,7 @@ Sur le poste **Direction**, la commande suivante est exécutée :
 ```bash
 ip a
 ```
+<img width="899" height="612" alt="image" src="https://github.com/user-attachments/assets/65b6d90f-bffa-49d2-bc9f-609d51248789" />
 
 Le poste reçoit correctement une adresse IP dans le bon réseau.
  Le service DHCP est opérationnel.
@@ -77,8 +78,8 @@ Test HTTP du blog :
 links http://blog.woodytoys.lab
 ```
 
-➡️ Le site principal s’affiche à la place du blog.
-❌ Le comportement observé est incorrect.
+Le site principal s’affiche à la place du blog.
+Le comportement observé est incorrect.
 
 ---
 
