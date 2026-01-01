@@ -78,7 +78,7 @@ Test HTTP du blog :
 ```bash
 links http://blog.woodytoys.lab
 ```
-<img width="797" height="539" alt="image" src="https://github.com/user-attachments/assets/dc414aea-ee20-4688-a33c-88b11138c2a3" />
+<img width="819" height="562" alt="image" src="https://github.com/user-attachments/assets/5699d981-eb51-432f-b9c5-504f63f2327e" />
 
 Le site principal s’affiche à la place du blog.
 Le comportement observé est incorrect.
