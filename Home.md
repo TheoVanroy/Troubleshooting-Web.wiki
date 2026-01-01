@@ -51,7 +51,7 @@ Test de résolution du nom du site principal :
 ```bash
 ping www.woodytoys.lab
 ```
-<img width="523" height="273" alt="image" src="https://github.com/user-attachments/assets/5d9a91e8-d984-44d6-9a07-349450dc6445" />
+<img width="657" height="206" alt="image" src="https://github.com/user-attachments/assets/4871627d-b93c-4006-a461-7a1994f07905" />
 
 La résolution DNS aboutit correctement.
 Le service DNS fonctionne comme attendu.
