@@ -73,13 +73,12 @@ Le serveur web est bien fonctionnel.
 
 ---
 
-#### 3.4 Accès au blog
-
 Test HTTP du blog :
 
 ```bash
 links http://blog.woodytoys.lab
 ```
+<img width="797" height="539" alt="image" src="https://github.com/user-attachments/assets/dc414aea-ee20-4688-a33c-88b11138c2a3" />
 
 Le site principal s’affiche à la place du blog.
 Le comportement observé est incorrect.
