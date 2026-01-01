@@ -3,7 +3,7 @@
 
 - Auteur(s) :  Théo Vanroy 
 - Date : 05-01-2026
-- Usage des IAGs : correction orthographe
+- Usage des IAGs : correction orthographique
 
 
 ## Rapport d’incident – Serveur Web Woodytoys
