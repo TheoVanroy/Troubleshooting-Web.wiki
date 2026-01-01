@@ -48,8 +48,8 @@ Sur le poste **Direction**, la commande suivante est exécutée :
 ip a
 ```
 
-➡️ Le poste reçoit correctement une adresse IP dans le bon réseau.
-👉 Le service DHCP est opérationnel.
+Le poste reçoit correctement une adresse IP dans le bon réseau.
+ Le service DHCP est opérationnel.
 
 ---
 
@@ -61,8 +61,8 @@ Test de résolution du nom du site principal :
 ping www.woodytoys.lab
 ```
 
-➡️ La résolution DNS aboutit correctement.
-👉 Le service DNS fonctionne comme attendu.
+La résolution DNS aboutit correctement.
+Le service DNS fonctionne comme attendu.
 
 ---
 
@@ -74,8 +74,8 @@ Test HTTP du site principal :
 links http://www.woodytoys.lab
 ```
 
-➡️ Le site principal s’affiche normalement.
-👉 Le serveur web est bien fonctionnel.
+Le site principal s’affiche normalement.
+Le serveur web est bien fonctionnel.
 
 ---
 
@@ -100,8 +100,8 @@ Sur le serveur web, la commande suivante est lancée :
 netstat -nltpu
 ```
 
-➡️ Les ports **80** et **8000** sont ouverts.
-⚠️ Le port 8000 n’est pas destiné à un accès utilisateur classique.
+Les ports **80** et **8000** sont ouverts.
+Le port 8000 n’est pas destiné à un accès utilisateur classique.
 
 ---
 
@@ -111,8 +111,8 @@ netstat -nltpu
 links http://blog.woodytoys.lab:8000
 ```
 
-➡️ Le blog s’affiche correctement uniquement via le port 8000.
-❌ Cette solution n’est pas acceptable pour un usage normal.
+Le blog s’affiche correctement uniquement via le port 8000.
+Cette solution n’est pas acceptable pour un usage normal.
 
 ---
 
@@ -120,12 +120,10 @@ links http://blog.woodytoys.lab:8000
 
 | Outil       | Utilisation                         | Objectif                             |
 | ----------- | ----------------------------------- | ------------------------------------ |
-| Wireshark   | Analyse du trafic réseau            | Vérifier les échanges client/serveur |
 | ping        | Test de connectivité et DNS         | Validation de la résolution de noms  |
 | ip a        | Vérification de la configuration IP | Adresse correcte via DHCP            |
 | netstat     | Inspection des ports ouverts        | Identifier les services actifs       |
 | links       | Test d’accès HTTP                   | Vérifier le site affiché             |
-| Logs Apache | Analyse des erreurs serveur         | Contrôle des VirtualHosts            |
 
 ---
 
