@@ -21,10 +21,10 @@ Le serveur web héberge deux sites distincts :
 
 Suite à une opération de maintenance récente réalisée par un stagiaire, un dysfonctionnement a été signalé.
 
-**Symptôme principal :**
+**Problème principal :**
 Lorsque l’on accède à l’adresse **blog.woodytoys.lab**, c’est le site principal qui s’affiche au lieu du blog.
 
-L’objectif est donc d’identifier la cause de ce comportement et d’y remédier.
+L’objectif est donc d’identifier la cause du problème et de trouver les solutions pour y remédier.
 
 ---
 
