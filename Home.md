@@ -157,7 +157,7 @@ Le problème est résolu.
 
 ---
 
-### 8. Conclusion
+### 7. Conclusion
 
 Le dysfonctionnement provenait d’une **mauvaise configuration des VirtualHosts Apache**, basée sur une virtualisation par port.
 
